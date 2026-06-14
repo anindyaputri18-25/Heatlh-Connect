@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\Dashboard\ObatController;
+use App\Http\Controllers\Dashboard\ReminderController;
+use App\Http\Controllers\Dashboard\PenyakitController;
 use Illuminate\Support\Facades\Route;
 
 // ── Publik ────────────────────────────────────────────────────────────────────
@@ -18,6 +21,10 @@ Route::middleware('guest')->group(function () {
 // ── Dashboard (auth only) ─────────────────────────────────────────────────────
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    // Rute Tambahan Sub-Klaster Pemantauan & Pencegahan
+    Route::resource('obat', \App\Http\Controllers\Dashboard\ObatController::class)->names('dashboard.obat');
+    Route::resource('penyakit', \App\Http\Controllers\Dashboard\PenyakitController::class)->names('dashboard.penyakit');
+    Route::resource('reminder', \App\Http\Controllers\Dashboard\ReminderController::class)->names('dashboard.reminder');
 
     Route::prefix('dashboard')->name('dashboard.')->group(function () {
         Route::get('/super-admin', [DashboardController::class, 'superAdmin'])->name('super-admin');
